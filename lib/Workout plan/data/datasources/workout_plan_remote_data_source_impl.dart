@@ -1,11 +1,16 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import '../models/workout_plan_model.dart';
 import 'workout_plan_remote_data_source.dart';
 
 class WorkoutPlanRemoteDataSourceImpl implements WorkoutPlanRemoteDataSource {
   final FirebaseFirestore firestore;
+  final FirebaseAuth firebaseAuth;
 
-  WorkoutPlanRemoteDataSourceImpl(this.firestore);
+  WorkoutPlanRemoteDataSourceImpl({
+    required this.firestore,
+    required this.firebaseAuth,
+  });
 
   @override
   Future<void> createPlan(WorkoutPlanModel plan) async {

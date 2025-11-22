@@ -34,4 +34,6 @@ class WorkoutPlanEntity extends Equatable {
 
   @override
   List<Object?> get props => [id, title, createdBy, exercises];
+
+  get name => null;
 }
