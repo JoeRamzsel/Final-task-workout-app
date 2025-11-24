@@ -1,5 +1,4 @@
 import 'package:go_router/go_router.dart';
-import 'package:workout_app/Workout%20plan/presentation/screen/text' show CreateWorkoutPlanScreen;
 import 'User accounts/domain/entities/user_entity.dart';
 import 'User accounts/presentation/providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,8 +10,13 @@ import 'User accounts/presentation/screen/dashboard_screen.dart';
 
 // Workout Planning Screens
 import 'Workout Plan/presentation/screen/workout_dashboard_screen.dart';
+import 'Workout plan/presentation/screen/create_workout_plan_screen.dart';
 import 'Workout plan/presentation/screen/edit_workout_plan_screen.dart';
 import 'Workout plan/presentation/screen/view_workout_plan_screen.dart';
+import 'Workout tracking/presentation/screens/log_set_screen.dart';
+import 'Workout tracking/presentation/screens/start_workout_screen.dart';
+import 'Workout tracking/presentation/screens/todays_workout_screen.dart';
+import 'Workout tracking/presentation/screens/workout_summary_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -58,6 +62,30 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/workouts/:id/edit',
         builder: (ctx, st) => EditWorkoutPlanScreen(planId: st.pathParameters['id']!),
+        // Add inside your GoRouter routes list:
+        routes: [
+          GoRoute(
+            path: '/workout/today',
+            builder: (ctx, st) => const TodaysWorkoutScreen(),
+          ),
+
+          GoRoute(
+            path: '/workout/start/:planId',
+            builder: (ctx, st) =>
+                StartWorkoutScreen(planId: st.pathParameters['planId']!),
+          ),
+
+          GoRoute(
+            path: '/workout/log-set/:exerciseId',
+            builder: (ctx, st) =>
+                LogSetScreen(exerciseId: st.pathParameters['exerciseId']!),
+          ),
+
+          GoRoute(
+            path: '/workout/summary',
+            builder: (ctx, st) => const WorkoutSummaryScreen(),
+          ),
+        ],
       ),
     ],
   );

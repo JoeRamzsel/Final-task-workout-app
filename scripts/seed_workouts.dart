@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import '../lib/firebase_options.dart';
+import 'package:workout_app/firebase_options.dart';
 
 Future<void> seedWorkouts() async {
   print("Starting Firebase initialization for workouts...");

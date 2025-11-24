@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
-import 'package:workout_app/Workout%20plan/domain/entities/workout_plan_entity.dart';
+import '../../domain/entities/workout_plan_entity.dart';
 import '../providers.dart';
 
 class EditWorkoutPlanScreen extends ConsumerStatefulWidget {

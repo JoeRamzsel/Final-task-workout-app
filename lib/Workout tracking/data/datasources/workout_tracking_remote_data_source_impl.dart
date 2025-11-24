@@ -1,14 +1,20 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import '../models/workout_session_model.dart';
 import '../models/workout_exercise_model.dart';
 import '../models/workout_log_model.dart';
 import 'workout_tracking_remote_data_source.dart';
 
+
 class WorkoutTrackingRemoteDataSourceImpl
     implements WorkoutTrackingRemoteDataSource {
   final FirebaseFirestore firestore;
+  final FirebaseAuth firebaseAuth;
 
-  WorkoutTrackingRemoteDataSourceImpl(this.firestore);
+  WorkoutTrackingRemoteDataSourceImpl({
+    required this.firestore,
+    required this.firebaseAuth,
+  });
 
   @override
   Future<WorkoutSessionModel> startSession(

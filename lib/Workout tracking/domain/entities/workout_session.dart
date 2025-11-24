@@ -18,4 +18,6 @@ class WorkoutSession extends Equatable {
 
   @override
   List<Object?> get props => [id, userId, date, exercises, isCompleted];
+
+  get sessionId => null;
 }

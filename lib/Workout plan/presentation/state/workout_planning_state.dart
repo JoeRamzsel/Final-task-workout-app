@@ -11,6 +11,10 @@ class WorkoutPlanningState {
     this.workoutPlans = const [],
   });
 
+  get todaysPlan => null;
+
+  get plans => null;
+
   WorkoutPlanningState copyWith({
     bool? loading,
     String? error,

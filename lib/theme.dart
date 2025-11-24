@@ -46,8 +46,6 @@ final ThemeData appTheme = ThemeData(
     onSecondary: AppColors.onPrimary,
     error: AppColors.error,
     onError: Colors.white,
-    background: AppColors.background,
-    onBackground: AppColors.onBackground,
     surface: AppColors.surface,
     onSurface: AppColors.onBackground,
   ),
