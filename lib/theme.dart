@@ -97,3 +97,15 @@ final ThemeData appTheme = ThemeData(
     behavior: SnackBarBehavior.floating,
   ),
 );
+
+/// ---------------------------------------------------------------------------
+/// DARK THEME (simple version, can be styled later)
+/// ---------------------------------------------------------------------------
+final ThemeData darkTheme = ThemeData.dark().copyWith(
+  colorScheme: const ColorScheme.dark(
+    primary: AppColors.primary,
+    secondary: AppColors.secondary,
+    surface: Color(0xFF1C1C1E),
+  ),
+  textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
+);

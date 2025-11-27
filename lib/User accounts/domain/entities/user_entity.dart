@@ -1,7 +1,7 @@
 // lib/domain/user/entities/user_entity.dart
 import 'package:equatable/equatable.dart';
 
-enum UserRole { client, trainer, admin }
+enum UserRole { client, trainer, admin, get }
 
 class UserEntity extends Equatable {
   final String id;

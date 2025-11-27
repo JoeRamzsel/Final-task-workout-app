@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -11,10 +12,14 @@ Future<String?> _getUserIdByEmail(FirebaseFirestore firestore, String email) asy
 }
 
 Future<void> seedSessions() async {
-  print("Starting Firebase initialization for sessions...");
+  if (kDebugMode) {
+    print("Starting Firebase initialization for sessions...");
+  }
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  print("Firebase initialized for sessions.");
+  if (kDebugMode) {
+    print("Firebase initialized for sessions.");
+  }
 
   final firestore = FirebaseFirestore.instance;
 
@@ -25,7 +30,9 @@ Future<void> seedSessions() async {
   final clientId = await _getUserIdByEmail(firestore, clientEmail);
 
   if (trainerId == null || clientId == null) {
-    print("Could not find trainer or client user documents. Make sure users are seeded first.");
+    if (kDebugMode) {
+      print("Could not find trainer or client user documents. Make sure users are seeded first.");
+    }
     return;
   }
 
@@ -50,10 +57,14 @@ Future<void> seedSessions() async {
     final id = entry.key;
     final data = entry.value;
     await firestore.collection('sessions').doc(id).set(data, SetOptions(merge: true));
-    print("Upserted session: $id");
+    if (kDebugMode) {
+      print("Upserted session: $id");
+    }
   }
 
-  print("Session seeding complete.");
+  if (kDebugMode) {
+    print("Session seeding complete.");
+  }
 }
 
 void main() async => await seedSessions();

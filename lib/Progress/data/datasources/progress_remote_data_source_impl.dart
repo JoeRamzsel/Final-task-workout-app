@@ -1,12 +1,17 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import '../models/performance_summary_model.dart';
 import '../models/progress_record_model.dart';
 import 'progress_remote_data_source.dart';
 
 class ProgressRemoteDataSourceImpl implements ProgressRemoteDataSource {
   final FirebaseFirestore firestore;
+  final FirebaseAuth firebaseAuth;
 
-  ProgressRemoteDataSourceImpl(this.firestore);
+  ProgressRemoteDataSourceImpl(
+    {required this.firestore,
+    required this.firebaseAuth,
+    });
 
   @override
   Future<List<ProgressRecordModel>> getProgressHistory(String userId) async {

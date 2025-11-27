@@ -8,6 +8,7 @@ class ProgressRecord extends Equatable {
   final int totalReps;
   final Duration totalDuration;
 
+
   const ProgressRecord({
     required this.id,
     required this.workoutPlanId,

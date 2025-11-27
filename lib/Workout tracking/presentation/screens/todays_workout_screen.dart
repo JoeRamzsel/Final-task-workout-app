@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../Workout plan/presentation/providers.dart';
 import 'package:go_router/go_router.dart';
 
+
 class TodaysWorkoutScreen extends ConsumerWidget {
   const TodaysWorkoutScreen({super.key});
 
@@ -21,15 +22,15 @@ class TodaysWorkoutScreen extends ConsumerWidget {
               child: Column(
                 children: [
                   Text(
-                    todaysPlan.name,
+                    todaysPlan as String,
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   const SizedBox(height: 20),
                   Expanded(
                     child: ListView.builder(
-                      itemCount: todaysPlan.exercises.length,
+                      itemCount: (todaysPlan).exercises.length,
                       itemBuilder: (context, index) {
-                        final ex = todaysPlan.exercises[index];
+                        final ex = (todaysPlan).exercises[index];
 
                         return Card(
                           child: ListTile(
@@ -45,7 +46,7 @@ class TodaysWorkoutScreen extends ConsumerWidget {
                   const SizedBox(height: 20),
                   ElevatedButton(
                     onPressed: () {
-                      context.go('/workout/start/${todaysPlan.id}');
+                      context.go('/workout/start/$todaysPlan');
                     },
                     child: const Text("Start Workout"),
                   )

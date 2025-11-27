@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:go_router/go_router.dart';
 import '../providers.dart';
+import '../../domain/entities/user_entity.dart';
 
 class SignUpScreen extends ConsumerStatefulWidget {
   const SignUpScreen({super.key});
@@ -49,13 +50,20 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     : () async {
                         if (_formKey.currentState?.saveAndValidate() ?? false) {
                           final form = _formKey.currentState!.value;
+
+                          // Call notifier to register user
                           await ref.read(userNotifierProvider.notifier).register(
                                 email: form['email'],
                                 password: form['password'],
-                                name: '',
-                                role: 'client',
+                                name: '', // optionally collect name
+                                role: UserRole.client.name, // assign proper enum
                               );
-                          context.go('/profile-setup');
+
+                          // If registration succeeded, navigate to profile setup
+                          if (ref.read(userNotifierProvider).user != null) {
+                            // Wrap in microtask to avoid setState during build
+                            Future.microtask(() => context.go('/profile-setup'));
+                          }
                         }
                       },
                 child: userState.isLoading
@@ -65,7 +73,10 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               if (userState.error != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 12.0),
-                  child: Text(userState.error!, style: const TextStyle(color: Colors.red)),
+                  child: Text(
+                    userState.error!,
+                    style: const TextStyle(color: Colors.red),
+                  ),
                 ),
             ],
           ),

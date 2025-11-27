@@ -1,59 +1,56 @@
-// lib/scripts/seed_users.dart
-
 import 'package:firebase_core/firebase_core.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
-import 'package:workout_app/User%20accounts/domain/entities/user_entity.dart';
-
 import 'package:workout_app/firebase_options.dart';
-import 'package:workout_app/User%20accounts/data/datasources/user_remote_data_source_impl.dart';
 
-void main() async {
-  print("Starting Firebase initialization...");
-
-  WidgetsFlutterBinding.ensureInitialized();
-
+Future<void> main() async {
+  // Initialize Firebase
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  print("Firebase initialized!");
+  print('Firebase initialized!');
+  await seedUsers();
+}
 
-  final ds = UserRemoteDataSourceImpl(
-    firestore: FirebaseFirestore.instance,
-    firebaseAuth: FirebaseAuth.instance,
-  );
+Future<void> seedUsers() async {
+  final users = [
+    {
+      'email': 'admin@example.com',
+      'password': 'password123',
+      'name': 'Admin User',
+      'role': 'admin',
+    },
+    {
+      'email': 'trainer@example.com',
+      'password': 'password123',
+      'name': 'Trainer User',
+      'role': 'trainer',
+    },
+    {
+      'email': 'client@example.com',
+      'password': 'password123',
+      'name': 'Client User',
+      'role': 'client',
+    },
+  ];
 
-  print("Seeding Users...");
+  for (final user in users) {
+    try {
+      // Try creating user
+      await FirebaseAuth.instance.createUserWithEmailAndPassword(
+        email: user['email']!,
+        password: user['password']!,
+      );
 
-  try {
-    // Admin
-    await ds.signUp(
-      email: "admin@fitapp.com",
-      password: "password123",
-      role: UserRole.admin,
-    );
-    print("Admin created.");
-
-    // Trainer
-    await ds.signUp(
-      email: "trainer@fitapp.com",
-      password: "password123",
-      role: UserRole.trainer,
-    );
-    print("Trainer created.");
-
-    // Client
-    await ds.signUp(
-      email: "client1@fitapp.com",
-      password: "password123",
-      role: UserRole.client,
-    );
-    print("Client One created.");
-
-    print("User seeding complete!");
-  } catch (e) {
-    print("Error seeding users: $e");
+      print('User created: ${user['email']}');
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'email-already-in-use') {
+        print('User already exists: ${user['email']} – skipping.');
+      } else {
+        print('Error creating user ${user['email']}: $e');
+      }
+    }
   }
+
+  print('Seeding complete!');
 }

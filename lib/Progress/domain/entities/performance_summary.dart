@@ -21,11 +21,5 @@ class PerformanceSummary extends Equatable {
         performanceIncreasePercentage,
       ];
 
-  get totalWorkouts => null;
 
-  get averageWeightPerWorkout => null;
-
-  get currentStreak => null;
-
-  get id => null;
 }
